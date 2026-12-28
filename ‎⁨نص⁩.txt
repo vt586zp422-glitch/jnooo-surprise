@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خلصنا وانتي؟</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#f8eee9;
+  color:#654b4b;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.page{
+  min-height:100vh;
+  padding:25px 14px 60px;
+  display:none;
+}
+
+#firstPage{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f8eee9;
+}
+
+.question-box{
+  width:min(420px,95%);
+  background:#fffaf7;
+  border:2px solid #e9b5b8;
+  border-radius:25px;
+  padding:35px 22px;
+  box-shadow:0 0 30px #d99da555;
+}
+
+.question-box h1{color:#d8879e}
+
+.answer{
+  width:100%;
+  padding:15px;
+  border-radius:12px;
+  border:2px solid #e9b5b8;
+  background:#fff;
+  font-size:23px;
+  text-align:center;
+  margin:15px 0;
+}
+
+button{
+  background:#e9a5b5;
+  color:#633f49;
+  border:0;
+  padding:14px 35px;
+  border-radius:30px;
+  font-size:19px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  background:#f2c0ca;
+  transform:scale(1.04);
+}
+
+#message{color:#c8758e;margin-top:15px}
+
+#secondPage{
+  background:
+    radial-gradient(ellipse at top,#fff7f2 0,#f8eee9 55%,#f3e3df 100%);
+}
+
+.hero{
+  max-width:900px;
+  margin:auto;
+  padding:35px 10px 10px;
+}
+
+h1{
+  color:#d8879e;
+  font-size:clamp(34px,8vw,65px);
+  margin:22px 0 10px;
+  text-shadow:0 0 20px #e9a5b555;
+}
+
+.subtitle{
+  font-size:clamp(20px,4vw,28px);
+  font-weight:bold;
+  line-height:1.8;
+  color:#765b59;
+}
+
+.ticker{
+  overflow:hidden;
+  white-space:nowrap;
+  background:#e9a5b5;
+  color:#65434c;
+  padding:14px 0;
+  margin:25px -14px;
+  font-size:20px;
+  font-weight:bold;
+  box-shadow:0 5px 20px #d99da522;
+}
+
+.ticker span{
+  display:inline-block;
+  animation:move 19s linear infinite;
+}
+
+@keyframes move{
+  from{transform:translateX(-100%)}
+  to{transform:translateX(100vw)}
+}
+
+.big-stamp{
+  display:inline-block;
+  border:3px solid #d995a7;
+  color:#c87991;
+  padding:15px 24px;
+  font-size:clamp(22px,5vw,35px);
+  font-weight:bold;
+  transform:rotate(-3deg);
+  margin:30px 0;
+  border-radius:12px;
+  background:#fffaf7;
+}
+
+.meme-grid{
+  max-width:950px;
+  margin:30px auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+
+.meme-card{
+  background:#fffaf7;
+  border:2px solid #e8c2bc;
+  border-radius:20px;
+  padding:10px;
+  overflow:hidden;
+  transition:.25s;
+  box-shadow:0 5px 15px #b88e8520;
+}
+
+.meme-card:hover{
+  transform:translateY(-5px) rotate(-1deg);
+  border-color:#d995a7;
+  box-shadow:0 0 22px #e9a5b544;
+}
+
+.meme-card img{
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  border-radius:13px;
+  background:#f1e5df;
+}
+
+.meme-card p{
+  font-size:20px;
+  font-weight:bold;
+  color:#c87991;
+  margin:12px 0 5px;
+}
+
+.counter-box{
+  background:#fffaf7;
+  border:2px dashed #d995a7;
+  border-radius:20px;
+  max-width:450px;
+  margin:25px auto;
+  padding:22px;
+  box-shadow:0 0 20px #d982a722;
+}
+
+.counter{
+  font-size:32px;
+  color:#d17f98;
+  font-weight:bold;
+  margin:15px 0;
+  min-height:40px;
+}
+
+.juno-box{
+  background:linear-gradient(145deg,#fffaf7,#f9e9e5);
+  border:2px solid #e6b2b7;
+  border-radius:22px;
+  max-width:450px;
+  margin:30px auto;
+  padding:25px 18px;
+  box-shadow:0 0 25px #d982a733;
+}
+
+.juno-box h2{
+  color:#d8879e;
+  font-size:27px;
+  margin:10px 0;
+}
+
+.juno-box p{
+  color:#765b59;
+  line-height:1.9;
+  font-size:17px;
+}
+
+.juno-box button{
+  margin-top:10px;
+}
+
+#junoMessage{
+  color:#c87991;
+  font-weight:bold;
+  font-size:18px;
+  margin-top:18px;
+}
+
+.footer{
+  color:#c87991;
+  font-size:24px;
+  font-weight:bold;
+  margin-top:40px;
+  line-height:1.8;
+}
+
+.heart{
+  position:fixed;
+  top:-30px;
+  pointer-events:none;
+  animation:fall linear forwards;
+  z-index:10;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+@media(max-width:500px){
+  .meme-card img{height:210px}
+}
+</style>
+</head>
+
+<body>
+
+<section class="page" id="firstPage">
+  <div class="question-box">
+    <div style="font-size:45px">💗</div>
+    <h1>قبل الدخول</h1>
+    <p style="font-size:24px">١ + ١ = ؟</p>
+    <input class="answer" id="answer" placeholder="الإجابة">
+    <button onclick="checkAnswer()">دخول</button>
+    <div id="message"></div>
+  </div>
+</section>
+
+<section class="page" id="secondPage">
+
+  <div class="hero">
+
+    <h1>خلصي المذاكره يا ملكااا</h1>
+
+    <div class="subtitle">
+      مين باقي يختبر للحين ووااااااكك
+    </div>
+
+    <div class="big-stamp">
+      انا خلصت وانتِ؟ لا هه
+    </div>
+
+    <div class="ticker">
+      <span>
+        الله لا يبلانا — بس يلا هانت هانت — الله لا يبلانا — بس يلا هانت هانت —
+      </span>
+    </div>
+  </div>
+
+  <div class="meme-grid">
+
+    <div class="meme-card">
+      <img
+        src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUybG8wbGJ3aDdtbTNmcDJwaGtmdDJ5dTVldW52M3BkZnA2MDhzdTd5cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ntabtjuLcHMlsCpklz/giphy.gif"
+        alt="قطة تضحك">
+    </div>
+
+    <div class="meme-card">
+      <img
+        src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyN2o3bm1tNWlsdzFrNTA4NWoyY3JyNG52dXQzbnpobmQ0b2l3dG5yeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8t6ef4FCRAAOgS2EnQ/giphy.gif"
+        alt="نظرة جانبية">
+      <p>وضعك</p>
+    </div>
+
+    <div class="meme-card">
+      <img
+        src="https://images.hitpaw.com/topics/top-trending-tips/laughing-cat-meme.jpg"
+        alt="قطة تضحك">
+      <p>ووواااككك</p>
+    </div>
+
+    <div class="meme-card">
+      <img
+        src="https://media.tenor.com/CtggNsLKj_QAAAAe/gihun-seong-gi-hun.png"
+        alt="رياكشن شخصين">
+      <p>لمو خلصت وجنو باقي</p>
+    </div>
+
+  </div>
+
+  <div class="counter-box" id="counterBox">
+    <div style="font-size:20px">عدد الطالبات اللي للحين يختبرون</div>
+    <div class="counter" id="counterText">؟؟؟</div>
+    <div style="color:#c87991">الله يعينهم</div>
+  </div>
+
+  <div class="juno-box">
+    <div style="font-size:35px">💗</div>
+    <h2>الضحية الرسمية: جنو</h2>
+    <p>
+      جنو حاليا في مهمة صعبة اسمها الاختبارات
+      بينما بقية الشعب في عالم الراحة
+    </p>
+    <button onclick="junoMessage()">اضغطي هنا يا جنو</button>
+    <div id="junoMessage"></div>
+  </div>
+
+  <div class="big-stamp">
+    تم رصد طالبة لم تنتهِ من الاختبارات
+  </div>
+
+  <div class="footer">
+    لا تستسلمي جنوشوووو احوبك مراا 💗
+  </div>
+
+</section>
+
+<audio id="laugh" src="laugh.mp3" preload="auto" loop></audio>
+
+<script>
+function checkAnswer(){
+  const answer=document.getElementById("answer").value.trim();
+
+  if(answer==="2" || answer==="٢"){
+    document.getElementById("firstPage").style.display="none";
+    document.getElementById("secondPage").style.display="block";
+
+    document.getElementById("laugh").play().catch(()=>{});
+
+    createHearts();
+  }else{
+    document.getElementById("message").textContent="حتى اللغز ما عرفتيه؟ جربي مرة ثانية";
+  }
+}
+
+document.getElementById("answer").addEventListener("keydown",function(e){
+  if(e.key==="Enter") checkAnswer();
+});
+
+function createHearts(){
+  for(let i=0;i<25;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent="💗";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(4+Math.random()*6)+"s";
+    h.style.animationDelay=Math.random()*4+"s";
+    h.style.fontSize=(14+Math.random()*22)+"px";
+    document.body.appendChild(h);
+  }
+}
+
+/* يبدأ الانتظار عند ظهور العداد على الشاشة */
+let counterStarted = false;
+
+const counterObserver = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting && !counterStarted){
+      counterStarted = true;
+
+      document.getElementById("counterText").textContent = "؟؟؟";
+
+      setTimeout(function(){
+        document.getElementById("counterText").textContent = "كثير اولهم جنو";
+      }, 5000);
+
+      counterObserver.disconnect();
+    }
+  });
+}, {threshold: 0.5});
+
+counterObserver.observe(document.getElementById("counterBox"));
+
+function junoMessage(){
+  document.getElementById("junoMessage").textContent =
+    "قربتي تخلصين نزلي الحبل 💗";
+}
+</script>
+
+</body>
+</html>
